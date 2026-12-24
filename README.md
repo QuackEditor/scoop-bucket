@@ -1,42 +1,14 @@
-# Scoop Bucket Template
+# Quack for Scoop
 
-<!-- Uncomment the following line after replacing placeholders -->
-<!-- [![Tests](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml) [![Excavator](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml) -->
+[![Tests](https://github.com/QuackEditor/scoop-bucket/actions/workflows/ci.yml/badge.svg)](https://github.com/QuackEditor/scoop-bucket/actions/workflows/ci.yml) [![Install](https://github.com/QuackEditor/scoop-bucket/actions/workflows/install.yml/badge.svg)](https://github.com/QuackEditor/scoop-bucket/actions/workflows/install.yml)
 
-Template bucket for [Scoop](https://scoop.sh), the Windows command-line installer.
-
-## How do I use this template?
-
-1. Generate your own copy of this repository with the "Use this template"
-   button.
-2. Allow all GitHub Actions:
-   - Navigate to `Settings` - `Actions` - `General` - `Actions permissions`.
-   - Select `Allow all actions and reusable workflows`.
-   - Then `Save`.
-3. Workflow permissions:
-   - Navigate to `Settings` - `Actions` - `General` - `Workflow permissions`.
-   - Ensure `Read repository contents and packages permissions` is selected.
-   - Then `Save`.
-4. Document the bucket in `README.md`.
-5. Replace the placeholder repository string in `bin/auto-pr.ps1`.
-6. Create new manifests by copying `bucket/app-name.json.template` to
-   `bucket/<app-name>.json`.
-7. Commit and push changes.
-8. If you'd like your bucket to be indexed on `https://scoop.sh`, add the
-   topic `scoop-bucket` to your repository.
-
-## How do I install these manifests?
-
-After manifests have been committed and pushed, run the following:
+Install the [Quack](https://github.com/QuackEditor/Quack) code editor on Windows with [Scoop](https://scoop.sh):
 
 ```pwsh
-scoop bucket add <bucketname> https://github.com/<username>/<bucketname>
-scoop install <bucketname>/<manifestname>
+scoop bucket add quack https://github.com/QuackEditor/scoop-bucket
+scoop install quack/quack
 ```
 
-## How do I contribute new manifests?
+Then run `quack .` in your project folder. To upgrade, run `scoop update quack`.
 
-To make a new manifest contribution, please read the [Contributing
-Guide](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md)
-and [App Manifests](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests)
-wiki page.
+A workflow checks for new Quack releases every four hours and updates the manifest. Report problems with the editor in the [Quack repository](https://github.com/QuackEditor/Quack/issues).

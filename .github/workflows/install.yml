@@ -1,0 +1,39 @@
+name: Install
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install on ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Quack as the README describes
+        run: |
+          irm get.scoop.sh -OutFile install.ps1
+          ./install.ps1 -RunAsAdmin
+          $env:PATH = "$HOME\scoop\shims;$env:PATH"
+          scoop bucket add quack https://github.com/QuackEditor/scoop-bucket
+          scoop install quack/quack
+          $want = 'Quack ' + (Get-Content bucket/quack.json | ConvertFrom-Json).version
+          $dir = scoop prefix quack
+          $got = (& "$dir\quack.exe" -version | Out-String).Trim()
+          "Installed: $got"
+          if ($got -ne $want) { throw "expected $want" }
+          foreach ($file in "$dir\quack-lsp.exe", "$dir\rg.exe", "$HOME\scoop\shims\quack.exe") {
+            if (!(Test-Path $file)) { throw "missing $file" }
+          }
